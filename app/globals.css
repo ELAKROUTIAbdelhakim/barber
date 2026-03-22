@@ -1,26 +1,169 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0c0c0b;
+  --foreground: #f3eee7;
+  --card: rgba(19, 19, 18, 0.82);
+  --card-foreground: #f3eee7;
+  --popover: #111110;
+  --popover-foreground: #f3eee7;
+  --primary: #d3b68a;
+  --primary-foreground: #111110;
+  --secondary: #181816;
+  --secondary-foreground: #f7f2ec;
+  --muted: #191917;
+  --muted-foreground: #a89f94;
+  --accent: #f0e1ca;
+  --accent-foreground: #131210;
+  --destructive: #c76b58;
+  --border: rgba(236, 223, 205, 0.12);
+  --input: rgba(240, 225, 202, 0.08);
+  --ring: rgba(211, 182, 138, 0.45);
+  --radius: 1.25rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Baskerville,
+    Georgia, serif;
+  --shadow-soft: 0 20px 80px rgba(0, 0, 0, 0.28);
+  --shadow-line: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  background:
+    radial-gradient(circle at top, rgba(211, 182, 138, 0.12), transparent 34%),
+    linear-gradient(180deg, #0f0f0e 0%, #0b0b0a 100%);
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top right, rgba(211, 182, 138, 0.1), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent 20%),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.2), transparent 70%);
+  opacity: 0.3;
+  content: "";
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 80%, rgba(108, 91, 73, 0.1), transparent 24%),
+    radial-gradient(circle at 86% 18%, rgba(211, 182, 138, 0.08), transparent 22%);
+  opacity: 0.85;
+  content: "";
+}
+
+::selection {
+  background: rgba(211, 182, 138, 0.22);
+  color: #fff8f1;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    color: var(--muted-foreground);
+  }
+
+  a,
+  button {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease,
+      opacity 180ms ease,
+      box-shadow 180ms ease;
+  }
+}
+
+@utility container-shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+}
+
+@utility premium-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)),
+    rgba(18, 18, 17, 0.88);
+  box-shadow:
+    var(--shadow-soft),
+    var(--shadow-line);
+  backdrop-filter: blur(20px);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility hairline {
+  @apply border border-white/8;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
 }
